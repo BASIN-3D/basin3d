@@ -695,7 +695,7 @@ Section 2: Using the AmeriFlux plugin in BASIN-3D
       ...     datasource='AMF', monitoring_feature=[(<west>, <south>, <east>, <north>)],
       ...     feature_type='POINT')
 
-4. Request AmeriFlux FLUXNET measurements. Use a source aggregation duration (HOUR, DAY, MONTH) supported by the query for FLUXNET file resolutions (HH, DD, MM)::
+4. Request AmeriFlux FLUXNET measurements. Use a source aggregation duration (HOUR, DAY, MONTH, YEAR) supported by the query for FLUXNET file resolutions (HH, DD, MM, YY)::
 
     >>> observations = synthesizer.measurement_timeseries_tvp_observations(
     ...     monitoring_feature=['AMF-<site_id>'],

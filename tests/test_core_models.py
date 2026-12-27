@@ -1,3 +1,5 @@
+import datetime
+
 import pytest
 
 from basin3d.core.models import AbsoluteCoordinate, AltitudeCoordinate, Coordinate, DepthCoordinate, \
@@ -287,6 +289,16 @@ def test_monitoring_feature_create(plugin_access_alpha, mapped_attribute_op_ag, 
     assert a_point.observed_properties[1] == mapped_attribute_op_act
     assert a_point.related_sampling_feature_complex[0].related_sampling_feature == 'A-Region1'
     assert a_point.related_sampling_feature_complex[0].role == 'PARENT'
+
+
+@pytest.mark.parametrize('timestamp', ['2024', '2024-03', '2024-03-17', '2024-03-17T10:00-07:00'])
+def test_time_value_pair_preserves_iso_resolution(timestamp):
+    assert TimeValuePair(timestamp, 1).timestamp == timestamp
+
+
+@pytest.mark.parametrize('timestamp', [2024, 1704067200, '1704067200'])
+def test_time_value_pair_converts_epoch_seconds(timestamp):
+    assert TimeValuePair(timestamp, 1).timestamp == datetime.datetime.fromtimestamp(int(timestamp)).isoformat()
 
 
 def test_observation_create(plugin_access_alpha, mapped_attribute_result_quality_validated):
