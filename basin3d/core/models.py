@@ -1204,7 +1204,8 @@ class RelatedSamplingFeature(Base):
 
 class TimeValuePair(namedtuple('TimeValuePair', ['timestamp', 'value'])):
     """
-    Tuple that represents a time value pair.  This will handle timestamp conversion
+    Keep ISO timestamps at their original resolution, including four-digit
+    year strings. Pass epoch seconds as a number to disambiguate them from years.
 
     `(timestamp, value)`
     """
@@ -1213,7 +1214,7 @@ class TimeValuePair(namedtuple('TimeValuePair', ['timestamp', 'value'])):
         # Handle epoch time
         if timestamp:
             timestamp_resolved = None
-            if isinstance(timestamp, str) and timestamp.isdigit():
+            if isinstance(timestamp, str) and timestamp.isdigit() and len(timestamp) != 4:
                 timestamp_resolved = int(timestamp)
             elif isinstance(timestamp, Number):
                 timestamp_resolved = timestamp

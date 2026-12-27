@@ -202,7 +202,12 @@ def test_monitoring_features_metadata_failure(query, expected_message):
                   ['2023-12'], [2.392],
                   {'AMF-US-Me7': (['2023-12'], [656.034]),
                    'AMF-US-MEF': (['2024-01'], [569.334])},
-                  id='monthly-two-sites-two-properties')])
+                  id='monthly-two-sites-two-properties'),
+     pytest.param('YEAR', '2023-01-01', '2024-12-31', r'\d{4}',
+                  ['2023'], [7.753],
+                  {'AMF-US-Me7': (['2023'], [654.954]),
+                   'AMF-US-MEF': (['2024'], [573.415])},
+                  id='yearly-two-sites-two-properties')])
 def test_measurement_timeseries_tvp_observation(
         aggregation_duration, start_date, end_date, timestamp_pattern,
         expected_timestamps, expected_values, expected_apa, monkeypatch, tmp_path):

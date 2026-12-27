@@ -1316,7 +1316,7 @@ class AMFMeasurementTimeseriesTVPObservationAccess(DataSourcePluginAccess):
         The query requires configured ``AMF_USER_NAME`` and
         ``AMF_USER_EMAIL`` values and monitoring-feature selectors. The
         FLUXNET product supports the mean statistic and the source aggregation
-        resolutions represented by ``HH``, ``DD``, and ``MM``. Indexed
+        resolutions represented by ``HH``, ``DD``, ``MM``, and ``YY``. Indexed
         soil-temperature and soil-water-content variables may produce more
         than one observation per requested property. Sensor height changes are
         taken from BIFVARINFO metadata, and QC filtering is applied when the
